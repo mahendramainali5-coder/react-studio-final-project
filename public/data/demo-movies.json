@@ -1,0 +1,614 @@
+{
+  "source": "local-demo",
+  "results": [
+    {
+      "id": 1001,
+      "title": "Interstellar",
+      "release_date": "2014-11-05",
+      "vote_average": 8.4,
+      "vote_count": 35420,
+      "genre_ids": [
+        12,
+        18,
+        878
+      ],
+      "category": [
+        "trending",
+        "popular"
+      ],
+      "runtime": 169,
+      "director": "Christopher Nolan",
+      "cast": [
+        "Matthew McConaughey",
+        "Anne Hathaway",
+        "Jessica Chastain",
+        "Michael Caine"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Interstellar+official+trailer",
+      "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
+      "poster_path": "./images/posters/m1001.svg"
+    },
+    {
+      "id": 1002,
+      "title": "Dune: Part Two",
+      "release_date": "2024-02-27",
+      "vote_average": 8.2,
+      "vote_count": 5810,
+      "genre_ids": [
+        878,
+        12,
+        28
+      ],
+      "category": [
+        "trending",
+        "popular"
+      ],
+      "runtime": 166,
+      "director": "Denis Villeneuve",
+      "cast": [
+        "Timothee Chalamet",
+        "Zendaya",
+        "Rebecca Ferguson",
+        "Javier Bardem"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Dune+Part+Two+official+trailer",
+      "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
+      "poster_path": "./images/posters/m1002.svg"
+    },
+    {
+      "id": 1003,
+      "title": "Parasite",
+      "release_date": "2019-05-30",
+      "vote_average": 8.5,
+      "vote_count": 18240,
+      "genre_ids": [
+        35,
+        53,
+        18
+      ],
+      "category": [
+        "trending",
+        "popular"
+      ],
+      "runtime": 132,
+      "director": "Bong Joon-ho",
+      "cast": [
+        "Song Kang-ho",
+        "Lee Sun-kyun",
+        "Cho Yeo-jeong",
+        "Choi Woo-shik"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Parasite+2019+official+trailer",
+      "overview": "All unemployed, Ki-taek and his family take peculiar interest in the wealthy and glamorous Parks, until they get entangled in an unexpected incident.",
+      "poster_path": "./images/posters/m1003.svg"
+    },
+    {
+      "id": 1004,
+      "title": "Inception",
+      "release_date": "2010-07-15",
+      "vote_average": 8.4,
+      "vote_count": 36410,
+      "genre_ids": [
+        28,
+        878,
+        12
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 148,
+      "director": "Christopher Nolan",
+      "cast": [
+        "Leonardo DiCaprio",
+        "Joseph Gordon-Levitt",
+        "Elliot Page",
+        "Ken Watanabe"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Inception+official+trailer",
+      "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets, is offered a chance to regain his old life as payment for a task considered impossible.",
+      "poster_path": "./images/posters/m1004.svg"
+    },
+    {
+      "id": 1005,
+      "title": "Spider-Man: Across the Spider-Verse",
+      "release_date": "2023-05-31",
+      "vote_average": 8.4,
+      "vote_count": 6980,
+      "genre_ids": [
+        16,
+        28,
+        12,
+        878
+      ],
+      "category": [
+        "trending",
+        "popular"
+      ],
+      "runtime": 140,
+      "director": "Joaquim Dos Santos",
+      "cast": [
+        "Shameik Moore",
+        "Hailee Steinfeld",
+        "Brian Tyree Henry",
+        "Oscar Isaac"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Across+the+Spider-Verse+official+trailer",
+      "overview": "After reuniting with Gwen Stacy, Brooklyn full-time neighborhood Spider-Man is catapulted across the Multiverse, where he encounters a team of Spider-People charged with protecting its existence.",
+      "poster_path": "./images/posters/m1005.svg"
+    },
+    {
+      "id": 1006,
+      "title": "The Dark Knight",
+      "release_date": "2008-07-16",
+      "vote_average": 8.5,
+      "vote_count": 32910,
+      "genre_ids": [
+        18,
+        28,
+        80,
+        53
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 152,
+      "director": "Christopher Nolan",
+      "cast": [
+        "Christian Bale",
+        "Heath Ledger",
+        "Aaron Eckhart",
+        "Gary Oldman"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=The+Dark+Knight+official+trailer",
+      "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, he sets out to dismantle the remaining criminal organizations.",
+      "poster_path": "./images/posters/m1006.svg"
+    },
+    {
+      "id": 1007,
+      "title": "Past Lives",
+      "release_date": "2023-06-02",
+      "vote_average": 7.8,
+      "vote_count": 1640,
+      "genre_ids": [
+        18,
+        10749
+      ],
+      "category": [
+        "trending"
+      ],
+      "runtime": 106,
+      "director": "Celine Song",
+      "cast": [
+        "Greta Lee",
+        "Teo Yoo",
+        "John Magaro"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Past+Lives+official+trailer",
+      "overview": "Nora and Hae Sung, two deeply connected childhood friends, are wrested apart after Nora family emigrates from South Korea. Two decades later, they are reunited in New York for one fateful week.",
+      "poster_path": "./images/posters/m1007.svg"
+    },
+    {
+      "id": 1008,
+      "title": "Spirited Away",
+      "release_date": "2001-07-20",
+      "vote_average": 8.5,
+      "vote_count": 16490,
+      "genre_ids": [
+        16,
+        10751,
+        14
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 125,
+      "director": "Hayao Miyazaki",
+      "cast": [
+        "Rumi Hiiragi",
+        "Miyu Irino",
+        "Mari Natsuki"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Spirited+Away+official+trailer",
+      "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had.",
+      "poster_path": "./images/posters/m1008.svg"
+    },
+    {
+      "id": 1009,
+      "title": "Everything Everywhere All at Once",
+      "release_date": "2022-03-24",
+      "vote_average": 7.8,
+      "vote_count": 6430,
+      "genre_ids": [
+        28,
+        12,
+        878,
+        35
+      ],
+      "category": [
+        "trending",
+        "popular"
+      ],
+      "runtime": 139,
+      "director": "Daniel Kwan & Daniel Scheinert",
+      "cast": [
+        "Michelle Yeoh",
+        "Stephanie Hsu",
+        "Ke Huy Quan",
+        "Jamie Lee Curtis"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Everything+Everywhere+All+at+Once+trailer",
+      "overview": "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what is important to her by connecting with the lives she could have led in other universes.",
+      "poster_path": "./images/posters/m1009.svg"
+    },
+    {
+      "id": 1010,
+      "title": "La La Land",
+      "release_date": "2016-12-09",
+      "vote_average": 7.9,
+      "vote_count": 16800,
+      "genre_ids": [
+        35,
+        18,
+        10749
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 128,
+      "director": "Damien Chazelle",
+      "cast": [
+        "Ryan Gosling",
+        "Emma Stone",
+        "John Legend"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=La+La+Land+official+trailer",
+      "overview": "Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars across Los Angeles.",
+      "poster_path": "./images/posters/m1010.svg"
+    },
+    {
+      "id": 1011,
+      "title": "Oppenheimer",
+      "release_date": "2023-07-19",
+      "vote_average": 8.1,
+      "vote_count": 9180,
+      "genre_ids": [
+        18,
+        36
+      ],
+      "category": [
+        "trending",
+        "popular"
+      ],
+      "runtime": 181,
+      "director": "Christopher Nolan",
+      "cast": [
+        "Cillian Murphy",
+        "Emily Blunt",
+        "Matt Damon",
+        "Robert Downey Jr."
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Oppenheimer+official+trailer",
+      "overview": "The story of J. Robert Oppenheimer role in the development of the atomic bomb during World War II and the political fallout that followed.",
+      "poster_path": "./images/posters/m1011.svg"
+    },
+    {
+      "id": 1012,
+      "title": "The Grand Budapest Hotel",
+      "release_date": "2014-02-26",
+      "vote_average": 8.0,
+      "vote_count": 14820,
+      "genre_ids": [
+        35,
+        18
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 100,
+      "director": "Wes Anderson",
+      "cast": [
+        "Ralph Fiennes",
+        "Tony Revolori",
+        "Saoirse Ronan",
+        "Willem Dafoe"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=The+Grand+Budapest+Hotel+trailer",
+      "overview": "The adventures of Gustave H, a legendary concierge at a famous hotel from the fictional Republic of Zubrowka between the first and second World Wars, and Zero Moustafa, his trusted lobby boy.",
+      "poster_path": "./images/posters/m1012.svg"
+    },
+    {
+      "id": 1013,
+      "title": "Blade Runner 2049",
+      "release_date": "2017-10-04",
+      "vote_average": 7.6,
+      "vote_count": 13510,
+      "genre_ids": [
+        878,
+        18
+      ],
+      "category": [
+        "trending"
+      ],
+      "runtime": 164,
+      "director": "Denis Villeneuve",
+      "cast": [
+        "Ryan Gosling",
+        "Harrison Ford",
+        "Ana de Armas"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Blade+Runner+2049+trailer",
+      "overview": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what is left of society into chaos.",
+      "poster_path": "./images/posters/m1013.svg"
+    },
+    {
+      "id": 1014,
+      "title": "Your Name.",
+      "release_date": "2016-08-26",
+      "vote_average": 8.5,
+      "vote_count": 11340,
+      "genre_ids": [
+        16,
+        10749,
+        18
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 106,
+      "director": "Makoto Shinkai",
+      "cast": [
+        "Ryunosuke Kamiki",
+        "Mone Kamishiraishi"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Your+Name+anime+official+trailer",
+      "overview": "High schoolers Mitsuha and Taki are complete strangers living separate lives. But one night, they suddenly switch places and must navigate each other worlds.",
+      "poster_path": "./images/posters/m1014.svg"
+    },
+    {
+      "id": 1015,
+      "title": "Mad Max: Fury Road",
+      "release_date": "2015-05-13",
+      "vote_average": 7.6,
+      "vote_count": 22480,
+      "genre_ids": [
+        28,
+        12,
+        878
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 120,
+      "director": "George Miller",
+      "cast": [
+        "Tom Hardy",
+        "Charlize Theron",
+        "Nicholas Hoult"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Mad+Max+Fury+Road+trailer",
+      "overview": "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken and almost everyone is fighting for the necessities of life.",
+      "poster_path": "./images/posters/m1015.svg"
+    },
+    {
+      "id": 1016,
+      "title": "The Martian",
+      "release_date": "2015-09-30",
+      "vote_average": 7.7,
+      "vote_count": 19580,
+      "genre_ids": [
+        18,
+        12,
+        878
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 144,
+      "director": "Ridley Scott",
+      "cast": [
+        "Matt Damon",
+        "Jessica Chastain",
+        "Kristen Wiig"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=The+Martian+official+trailer",
+      "overview": "During a manned mission to Mars, Astronaut Mark Watney is presumed dead after a fierce storm and left behind by his crew. With only meager supplies, he must draw upon his ingenuity to survive.",
+      "poster_path": "./images/posters/m1016.svg"
+    },
+    {
+      "id": 1017,
+      "title": "Knives Out",
+      "release_date": "2019-11-27",
+      "vote_average": 7.8,
+      "vote_count": 12140,
+      "genre_ids": [
+        35,
+        80,
+        9648
+      ],
+      "category": [
+        "trending"
+      ],
+      "runtime": 131,
+      "director": "Rian Johnson",
+      "cast": [
+        "Daniel Craig",
+        "Ana de Armas",
+        "Chris Evans",
+        "Jamie Lee Curtis"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Knives+Out+official+trailer",
+      "overview": "When renowned crime novelist Harlan Thrombey is found dead at his estate just after his 85th birthday, the inquisitive and debonair Detective Benoit Blanc is mysteriously enlisted to investigate.",
+      "poster_path": "./images/posters/m1017.svg"
+    },
+    {
+      "id": 1018,
+      "title": "Arrival",
+      "release_date": "2016-11-10",
+      "vote_average": 7.6,
+      "vote_count": 17620,
+      "genre_ids": [
+        18,
+        878,
+        9648
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 116,
+      "director": "Denis Villeneuve",
+      "cast": [
+        "Amy Adams",
+        "Jeremy Renner",
+        "Forest Whitaker"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Arrival+2016+official+trailer",
+      "overview": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
+      "poster_path": "./images/posters/m1018.svg"
+    },
+    {
+      "id": 1019,
+      "title": "Top Gun: Maverick",
+      "release_date": "2022-05-24",
+      "vote_average": 8.2,
+      "vote_count": 9120,
+      "genre_ids": [
+        28,
+        18
+      ],
+      "category": [
+        "trending",
+        "popular"
+      ],
+      "runtime": 131,
+      "director": "Joseph Kosinski",
+      "cast": [
+        "Tom Cruise",
+        "Miles Teller",
+        "Jennifer Connelly"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Top+Gun+Maverick+trailer",
+      "overview": "After more than thirty years of service as one of the Navy top aviators, Pete Maverick Mitchell pushes the envelope as a courageous test pilot training a detachment of graduates.",
+      "poster_path": "./images/posters/m1019.svg"
+    },
+    {
+      "id": 1020,
+      "title": "About Time",
+      "release_date": "2013-09-04",
+      "vote_average": 7.9,
+      "vote_count": 8340,
+      "genre_ids": [
+        18,
+        10749,
+        35
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 123,
+      "director": "Richard Curtis",
+      "cast": [
+        "Domhnall Gleeson",
+        "Rachel McAdams",
+        "Bill Nighy"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=About+Time+2013+trailer",
+      "overview": "At the age of 21, Tim discovers he can travel in time and change what happens and has happened in his own life, deciding to make his world a better place by finding love.",
+      "poster_path": "./images/posters/m1020.svg"
+    },
+    {
+      "id": 1021,
+      "title": "The Matrix",
+      "release_date": "1999-03-31",
+      "vote_average": 8.2,
+      "vote_count": 25620,
+      "genre_ids": [
+        28,
+        878
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 136,
+      "director": "Lana & Lilly Wachowski",
+      "cast": [
+        "Keanu Reeves",
+        "Laurence Fishburne",
+        "Carrie-Anne Moss"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=The+Matrix+1999+trailer",
+      "overview": "Set in the 22nd century, The Matrix tells the story of a computer hacker who joins a group of underground insurgents fighting the vast and powerful computers who now rule the earth.",
+      "poster_path": "./images/posters/m1021.svg"
+    },
+    {
+      "id": 1022,
+      "title": "Decision to Leave",
+      "release_date": "2022-06-29",
+      "vote_average": 7.4,
+      "vote_count": 1390,
+      "genre_ids": [
+        80,
+        18,
+        10749,
+        9648
+      ],
+      "category": [
+        "trending"
+      ],
+      "runtime": 139,
+      "director": "Park Chan-wook",
+      "cast": [
+        "Tang Wei",
+        "Park Hae-il",
+        "Lee Jung-hyun"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Decision+to+Leave+trailer",
+      "overview": "From a mountain peak in South Korea, a man plummets to his death. Did he jump, or was he pushed? When detective Hae-joon arrives on the scene, he begins to suspect the dead man wife.",
+      "poster_path": "./images/posters/m1022.svg"
+    },
+    {
+      "id": 1023,
+      "title": "Whiplash",
+      "release_date": "2014-10-10",
+      "vote_average": 8.4,
+      "vote_count": 15020,
+      "genre_ids": [
+        18
+      ],
+      "category": [
+        "popular"
+      ],
+      "runtime": 107,
+      "director": "Damien Chazelle",
+      "cast": [
+        "Miles Teller",
+        "J.K. Simmons",
+        "Paul Reiser"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=Whiplash+2014+trailer",
+      "overview": "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity.",
+      "poster_path": "./images/posters/m1023.svg"
+    },
+    {
+      "id": 1024,
+      "title": "Archive Signal (No Poster Demo)",
+      "release_date": "2025-04-12",
+      "vote_average": 7.1,
+      "vote_count": 420,
+      "genre_ids": [
+        878,
+        53
+      ],
+      "category": [
+        "trending"
+      ],
+      "runtime": 112,
+      "director": "Demo Dataset Entry",
+      "cast": [
+        "Fallback Verification Entry"
+      ],
+      "trailer_url": "https://www.youtube.com/results?search_query=sci+fi+short+film",
+      "overview": "This demonstration catalog entry intentionally omits a poster image so reviewers can verify CineScope missing-poster fallback behavior.",
+      "poster_path": null
+    }
+  ]
+}
