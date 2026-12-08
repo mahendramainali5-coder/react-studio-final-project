@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import HeroVisual from "../components/HeroVisual";
+import HeroVisual from "../comp/HeroVisual";
 import { COURSE_INFO, STUDENTS, VERIFIED_REACT_SKILLS } from "../data/students";
 import { CLASSROOM_JOURNEY, FEATURED_APPS } from "../data/classroomJourney";
 

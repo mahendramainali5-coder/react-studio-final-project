@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import Modal from "../../components/Modal";
+import Modal from "../../comp/Modal";
 import { GENRE_MAP, resolvePosterUrl } from "./movieConstants";
 
 // MovieDetailModal evolved from week12-movie/src/components/MovieDetail.jsx

@@ -30,7 +30,7 @@ final_2530108_2530112/
     │   ├── students.js          # Editable student info & verified classroom skills
     │   ├── products.js          # 8 TechCart products & demo coupon codes
     │   └── classroomJourney.js  # Classroom-to-Creation timeline & featured app cards
-    ├── components/              # Shared UI: Navbar, Footer, ProfileCard, Modal, ToastContainer, ReactLogo, HeroVisual
+    ├── comp/                    # Shared UI: Navbar, Footer, ProfileCard, Modal, ToastContainer, ReactLogo, HeroVisual
     ├── pages/                   # 5 Primary Pages + NotFoundPage (404)
     ├── projects/
     │   ├── movies/              # Application 1: CineScope (App, SearchBar, MovieCard, MovieDetailModal, Pagination)

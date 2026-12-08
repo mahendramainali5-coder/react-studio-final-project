@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
-import ToastContainer from "./components/ToastContainer";
+import Navbar from "./comp/Navbar";
+import Footer from "./comp/Footer";
+import ToastContainer from "./comp/ToastContainer";
 import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
 import MoviesPage from "./pages/MoviesPage";

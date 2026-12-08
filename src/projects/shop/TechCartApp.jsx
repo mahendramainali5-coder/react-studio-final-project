@@ -5,7 +5,7 @@ import ProductList from "./ProductList";
 import CartPanel from "./CartPanel";
 import ProductDetailModal from "./ProductDetailModal";
 import CompareModal from "./CompareModal";
-import Modal from "../../components/Modal";
+import Modal from "../../comp/Modal";
 import "./shop.css";
 
 // Application Two — TechCart (Interactive Electronics Shopping Simulation)

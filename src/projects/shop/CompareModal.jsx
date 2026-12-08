@@ -1,4 +1,4 @@
-import Modal from "../../components/Modal";
+import Modal from "../../comp/Modal";
 
 function CompareModal({ products, isOpen, onClose, onAddToCart, onRemoveCompare }) {
   return (

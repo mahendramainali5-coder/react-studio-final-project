@@ -1,4 +1,4 @@
-import ProfileCard from "../components/ProfileCard";
+import ProfileCard from "../comp/ProfileCard";
 import { COURSE_INFO, STUDENTS, VERIFIED_REACT_SKILLS } from "../data/students";
 
 // Profile Page — Meet the Developers
