@@ -3,6 +3,61 @@ import HeroVisual from "../comp/HeroVisual";
 import { COURSE_INFO, STUDENTS, VERIFIED_REACT_SKILLS } from "../data/students";
 import { CLASSROOM_JOURNEY, FEATURED_APPS } from "../data/classroomJourney";
 
+const STUDIO_METRICS = [
+  { value: "Worldwide", label: "Unlimited Films & Real Posters" },
+  { value: "9 Products", label: "TechCart 3×3 KRW Store" },
+  { value: "List + Board", label: "FocusFlow Task Workspace" },
+  { value: "15 Modules", label: "Classroom Exercises Unified" },
+];
+
+function renderAppPreviewVisual(appId) {
+  if (appId === "cinescope") {
+    return (
+      <div className="preview-poster-fan" aria-hidden="true">
+        <img src="./images/posters/m1001.jpg" alt="" className="preview-mini-poster left" />
+        <img src="./images/posters/m1003.png" alt="" className="preview-mini-poster center" />
+        <img src="./images/posters/m1011.jpg" alt="" className="preview-mini-poster right" />
+      </div>
+    );
+  }
+
+  if (appId === "techcart") {
+    return (
+      <div className="preview-product-row" aria-hidden="true">
+        <div className="preview-product-chip">
+          <img src="./images/products/laptop.png" alt="" />
+        </div>
+        <div className="preview-product-chip">
+          <img src="./images/products/phone.png" alt="" />
+        </div>
+        <div className="preview-product-chip">
+          <img src="./images/products/monitor.png" alt="" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="preview-kanban-mini" aria-hidden="true">
+      <div className="preview-kanban-col">
+        <span className="preview-col-dot cyan" />
+        <span className="preview-bar" />
+        <span className="preview-bar short" />
+      </div>
+      <div className="preview-kanban-col">
+        <span className="preview-col-dot amber" />
+        <span className="preview-bar" />
+        <span className="preview-bar short" />
+      </div>
+      <div className="preview-kanban-col">
+        <span className="preview-col-dot emerald" />
+        <span className="preview-bar" />
+        <span className="preview-bar short" />
+      </div>
+    </div>
+  );
+}
+
 function HomePage() {
   function scrollToProjects() {
     const el = document.getElementById("featured-applications");
@@ -50,14 +105,17 @@ function HomePage() {
               >
                 Explore Projects
               </button>
-              <Link to="/profile" className="btn btn-secondary btn-lg">
+              <Link to="/movies" className="btn btn-secondary btn-lg">
+                Launch CineScope
+              </Link>
+              <Link to="/profile" className="btn btn-ghost btn-lg">
                 Meet the Team
               </Link>
             </div>
 
             <div className="hero-authors" aria-label="Project Developers">
               {STUDENTS.map((student) => (
-                <div key={student.id} className="author-chip">
+                <Link key={student.id} to="/profile" className="author-chip">
                   <span
                     className="author-dot"
                     style={{ background: student.accentColor }}
@@ -68,12 +126,24 @@ function HomePage() {
                     <strong>{student.name}</strong>
                     <span>ID: {student.id}</span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
 
           <HeroVisual />
+        </div>
+
+        {/* Studio Metrics Ribbon */}
+        <div className="container">
+          <div className="studio-metrics-ribbon" aria-label="Project highlights">
+            {STUDIO_METRICS.map((item) => (
+              <div key={item.label} className="studio-metric-item">
+                <strong className="studio-metric-value">{item.value}</strong>
+                <span className="studio-metric-label">{item.label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -114,20 +184,7 @@ function HomePage() {
                     </span>
                   </div>
 
-                  <div className="app-preview-ui" aria-hidden="true">
-                    <div className="preview-tile">
-                      <span className="preview-bar" />
-                      <span className="preview-bar short" />
-                    </div>
-                    <div className="preview-tile">
-                      <span className="preview-bar" />
-                      <span className="preview-bar short" />
-                    </div>
-                    <div className="preview-tile">
-                      <span className="preview-bar" />
-                      <span className="preview-bar short" />
-                    </div>
-                  </div>
+                  {renderAppPreviewVisual(app.id)}
                 </div>
 
                 <div className="app-card-body">

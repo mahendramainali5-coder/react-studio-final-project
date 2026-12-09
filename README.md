@@ -12,10 +12,10 @@
 
 **REACT STUDIO** is a five-page React JavaScript web portfolio that transforms weekly Ulsan College classroom exercises into three complete, interactive, persistent web applications under one unified navigation architecture:
 
-1. **Home (`/`)** — Flagship introduction, custom React orbital visual, three featured application cards, verified technologies stack, and a *Classroom to Creation* timeline.
-2. **Profile (`/profile`)** — Equally prominent developer cards rendered through a single reusable `ProfileCard` component driven by `src/data/students.js`, plus a shared verified React skills section.
-3. **CineScope (`/movies`)** — Cinematic movie discovery built on `week12-movie` with asynchronous `fetch()`, Live TMDB API support + clearly labeled Local Demo Mode, search, genre/rating filters, pagination, skeleton loaders, error/retry handling, detail modals with cast & trailer links, and persistent Watchlist / Favorites / Watched / Recently Viewed collections.
-4. **TechCart (`/shop`)** — Interactive electronics store simulation built on `week6-productList` and `week10-productList`, reusing all 6 original classroom hardware images with Korean Won (`₩`) formatting, search, category/price filters, sorting, product comparison, favorites, coupon discounts (`ULSAN10`, `REACT15`), simulated receipts, and persistent `localStorage` cart state.
+1. **Home (`/`)** — Flagship introduction with cyan-to-violet hero typography, custom animated React orbital visual, Studio Metrics ribbon, three featured application cards with **live real-asset previews** (fanned real movie posters for CineScope, hardware thumbnails for TechCart, mini Kanban columns for FocusFlow), verified technologies stack, and a *Classroom to Creation* timeline.
+2. **Profile (`/profile`)** — Equally prominent developer cards with real student portraits (`utsab.jpg` & `krishna.jpg`), roles, bios, interests, and verified React skills rendered through a single reusable `ProfileCard` component driven by `src/data/students.js`.
+3. **CineScope (`/movies`)** — Cinema-grade worldwide movie discovery built on `week12-movie` with asynchronous `fetch()`, **real theatrical movie posters**, **unlimited worldwide movie browsing (25+ pages across Discover, Trending, Popular, and Genres)**, **live worldwide movie search for any film with real posters** (no API key required), optional Live TMDB API support, blurred-backdrop Featured Spotlight hero banner, quick-search suggestion chips, sorting & genre/rating filters, skeleton loaders, error/retry handling, ambient-aura detail modals with cast & trailer links, and persistent Watchlist / Favorites / Watched / Recently Viewed collections.
+4. **TechCart (`/shop`)** — Interactive 9-product (3×3) electronics store simulation built on `week6-productList` and `week10-productList`, combining all 6 original classroom hardware photos with 3 matching studio product photos (zero SVGs, zero empty grid slots), Korean Won (`₩`) formatting, search, category/price filters, sorting, product comparison, favorites, coupon discounts (`ULSAN10`, `REACT15`), simulated receipts, and persistent `localStorage` cart state.
 5. **FocusFlow (`/tasks`)** — Student productivity manager built on `week9-stateInput`, `week9-toDoApp`, and `week12-todoList` featuring controlled task creation, inline editing, categories, priorities, deadlines with overdue indicators, List & Kanban Board views (To Do / Doing / Done), real-time completion progress, undo deletion, CSV export, and automatic `localStorage` persistence.
 
 ---
@@ -26,11 +26,15 @@
 | :---: | :---: |
 | ![REACT STUDIO Home Dark](docs/screenshots/home_dark.png) | ![REACT STUDIO Home Light](docs/screenshots/home_light.png) |
 
-| Profile Page | CineScope Movies |
+| Flagship Apps Preview (Real Posters & Assets) | Profile Page |
 | :---: | :---: |
-| ![Profile Page](docs/screenshots/profile_dark.png) | ![CineScope Movies](docs/screenshots/movies_dark.png) |
+| ![Flagship Applications](docs/screenshots/home_apps.png) | ![Profile Page](docs/screenshots/profile_dark.png) |
 
-| CineScope Detail Modal | TechCart Shopping |
+| CineScope — Real Theatrical Posters | CineScope — Worldwide Live Search ("Avatar") |
+| :---: | :---: |
+| ![CineScope Movies](docs/screenshots/movies_dark.png) | ![CineScope Live Search](docs/screenshots/movies_search.png) |
+
+| CineScope Detail Modal (Ambient Backdrop) | TechCart Shopping |
 | :---: | :---: |
 | ![CineScope Detail Modal](docs/screenshots/movies_detail.png) | ![TechCart Shopping](docs/screenshots/shop_dark.png) |
 
@@ -48,8 +52,8 @@ Strictly aligned with the classroom curriculum (no TypeScript, no Next.js, no Re
 - **React Router 7** (`HashRouter`, `Routes`, `Route`, `NavLink`, `Link`, `useLocation`)
 - **React Hooks** (`useState`, `useEffect`, `useCallback`)
 - **Browser `localStorage` API** (`JSON.stringify` / `JSON.parse` auto-persistence for theme, watchlist, favorites, watched history, shopping cart, coupons, and tasks)
-- **Fetch API & `async/await`** (`try / catch / finally` error handling & retry logic)
-- **Standard CSS** (CSS custom properties, Flexbox, CSS Grid, responsive media queries, reduced-motion support)
+- **Fetch API, Debouncing, `AbortController` & `async/await`** (`try / catch / finally` error handling, in-memory response caching, and retry logic)
+- **Standard CSS** (CSS custom properties, glassmorphic blurred-backdrop effects, Flexbox, CSS Grid, responsive media queries, reduced-motion support)
 - **Vite 6** & **ESLint 9**
 
 ---
@@ -85,13 +89,14 @@ npm run preview
 
 ---
 
-## API Configuration (CineScope)
+## Worldwide Movie Discovery & API Configuration (CineScope)
 
-CineScope supports two transparent data modes:
+CineScope works **out of the box with zero API keys** while still supporting optional Live TMDB API configuration:
 
-1. **Local Demo Mode (Default — No Credentials Required):**  
-   When no TMDB token is configured, CineScope executes a genuine `fetch('./data/demo-movies.json')` request to load a 24-film curated catalog with custom poster assets (plus 1 intentional missing-poster entry to demonstrate fallback UI).
-2. **Live TMDB API Mode (Optional Local Setup):**  
+1. **Worldwide Live Discovery & Search (Default — Zero Credentials Required):**
+   - Instant flagship catalog (`public/data/demo-movies.json`) backed by **24 local official theatrical posters** (`public/images/posters/m1001.jpg`–`m1024.jpg`/`.png`) for instant offline-safe rendering.
+   - Live worldwide browsing across **25+ paginated pages** on **Discover, Trending, Popular, and all Genres** plus **unlimited worldwide live movie search** (Hollywood, Korean cinema, Anime, Bollywood, Classics, and new releases) via `src/projects/movies/movieSearchService.js` using Wikipedia's CORS-enabled public MediaWiki API (`origin=*`, `pilicense=any`) with response caching and `AbortController`.
+2. **Optional Live TMDB API Mode (Local Setup):**
    - Copy `.env.example` to `.env`:
      ```bash
      cp .env.example .env
@@ -100,8 +105,6 @@ CineScope supports two transparent data modes:
    - Restart `npm run dev`.
 
 > **Security Note:** Variables prefixed with `VITE_` are bundled into client-side JavaScript and visible to anyone inspecting browser network traffic. Never commit `.env` or expose private credentials in public GitHub Pages deployments.
->
-> *This product uses the TMDB API but is not endorsed or certified by TMDB.*
 
 ---
 
@@ -117,16 +120,9 @@ The project is preconfigured for GitHub Pages deployment:
 
 ---
 
-## Known Limitations & Pre-Submission Notes
-
-- **Student Personal Info:** Hobbies and optional personal portraits in `src/data/students.js` are marked `[To be confirmed by student before final submission]` so no personal information was invented.
-- **Educational Shopping Simulation:** TechCart performs client-side calculations and generates simulated receipts only — no real payments, authentication, or backend databases exist.
-- **Public Demo Movie API:** Public deployments without a configured `VITE_TMDB_TOKEN` automatically operate in clearly labeled Local Demo Mode to avoid exposing private API tokens.
-
----
-
 ## Additional Documentation
 
+- [PROJECT_REPORT.md](PROJECT_REPORT.md) — Complete executive & technical project report
 - [COURSE_ALIGNMENT.md](COURSE_ALIGNMENT.md) — Verified classroom source mapping matrix
 - [QA_REPORT.md](QA_REPORT.md) — Automated build, lint, and live browser test log
 - [STUDY_GUIDE.md](STUDY_GUIDE.md) — Architecture guide, 25 professor Q&A items, 5-minute script, and live demo plan

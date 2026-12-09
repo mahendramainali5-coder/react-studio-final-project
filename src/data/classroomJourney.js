@@ -48,8 +48,8 @@ export const FEATURED_APPS = [
     accent: "cyan",
     classroomRefs: ["week12-movie", "week11-useEffect", "week11-localStorage"],
     description:
-      "Cinematic movie discovery powered by async fetch, TMDB API integration with Local Demo Mode, genre & rating filters, pagination, watchlist, and detail modals.",
-    highlights: ["Search & Genre/Rating Filters", "TMDB Live + Demo Fetch", "Watchlist & Favorites"],
+      "Cinematic movie discovery streaming worldwide films with authentic theatrical posters, unlimited live search, genre/rating/sort filters, watchlist, and blurred-backdrop detail modals.",
+    highlights: ["Worldwide Films & Live Search", "Real Theatrical Posters", "Watchlist & Favorites"],
   },
   {
     id: "techcart",

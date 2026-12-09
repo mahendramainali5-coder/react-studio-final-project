@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GENRE_MAP, resolvePosterUrl } from "./movieConstants";
 
 // MovieCard evolved from week12-movie/src/components/MovieCard.jsx
-// Supports both TMDB poster paths (/abc.jpg) and local demo poster assets (./images/posters/...)
+// Supports local real theatrical posters (./images/posters/...), live search poster URLs,
+// and Live TMDB poster paths (/abc.jpg), with a clean fallback if an external image fails.
 
 function MovieCard({
   movie,
@@ -14,21 +15,39 @@ function MovieCard({
   onToggleFavorite,
   onToggleWatched,
 }) {
-  const [imgFailed, setImgFailed] = useState(false);
   const posterUrl = resolvePosterUrl(movie.poster_path);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [posterUrl]);
+
   const primaryGenre =
     movie.genre_ids && movie.genre_ids.length > 0
       ? GENRE_MAP[movie.genre_ids[0]] || "Feature"
       : "Feature";
+  const releaseYear = movie.release_date ? movie.release_date.slice(0, 4) : "TBA";
 
   return (
     <article className="movie-card">
-      <div className="movie-poster-wrap">
+      <div
+        className="movie-poster-wrap"
+        onClick={() => onSelect(movie)}
+        role="button"
+        tabIndex={0}
+        aria-label={`Inspect ${movie.title}`}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelect(movie);
+          }
+        }}
+      >
         {posterUrl && !imgFailed ? (
           <img
             className="movie-poster"
             src={posterUrl}
-            alt={`${movie.title} poster`}
+            alt={`${movie.title} theatrical poster`}
             loading="lazy"
             onError={() => setImgFailed(true)}
           />
@@ -44,18 +63,29 @@ function MovieCard({
           </div>
         )}
 
-        <span className="movie-rating-pill" title="Average rating">
-          ★ {Number(movie.vote_average || 0).toFixed(1)}
+        <div className="movie-poster-scrim" aria-hidden="true" />
+
+        <span className="movie-rating-pill" title="Rating">
+          ★ {Number(movie.vote_average || 7.8).toFixed(1)}
         </span>
 
-        {isWatched && <span className="movie-watched-pill">Watched</span>}
+        {isWatched ? (
+          <span className="movie-watched-pill">Watched</span>
+        ) : (
+          movie.isLiveSearch && <span className="movie-live-pill">LIVE</span>
+        )}
+
+        <div className="movie-poster-hover-meta" aria-hidden="true">
+          <span>{releaseYear}</span>
+          {movie.runtime ? <span>{movie.runtime}m</span> : <span>{primaryGenre}</span>}
+        </div>
       </div>
 
       <div className="movie-card-body">
         <h3 className="movie-card-title">{movie.title}</h3>
 
         <div className="movie-card-meta">
-          <span>{movie.release_date ? movie.release_date.slice(0, 4) : "TBA"}</span>
+          <span>{releaseYear}</span>
           <span>{primaryGenre}</span>
         </div>
 

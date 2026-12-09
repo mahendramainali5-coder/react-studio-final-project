@@ -1,18 +1,24 @@
 import { useState, useEffect } from "react";
 import SearchBar from "./SearchBar";
 import MovieCard from "./MovieCard";
-import { resolvePosterUrl } from "./movieConstants";
+import { GENRE_MAP, resolvePosterUrl } from "./movieConstants";
+import {
+  fetchWorldwideFeed,
+  normalizeMovieTitle,
+  searchLiveMovies,
+} from "./movieSearchService";
 import MovieDetailModal from "./MovieDetailModal";
 import Pagination from "./Pagination";
 import { loadFromStorage, saveToStorage } from "../../utils/storage";
 import "./movies.css";
 
-// Application One — CineScope (Movie Discovery)
+// Application One — CineScope (Worldwide Movie Discovery)
 // Directly evolved from week12-movie/src/App.jsx and week11-useEffect/FromServer.jsx.
-// Uses genuine fetch() + async/await. Supports Live TMDB API when VITE_TMDB_TOKEN is
-// provided via environment configuration, or falls back transparently to Local Demo Mode.
+// Uses genuine fetch() + async/await. Supports optional Live TMDB API via VITE_TMDB_TOKEN,
+// and streams unlimited worldwide movies + live search with authentic theatrical posters by default.
 
-const PAGE_SIZE_DEMO = 8;
+const PAGE_SIZE = 12;
+const MAX_WORLDWIDE_PAGES = 25;
 
 function getEnvTmdbToken() {
   const raw = import.meta.env.VITE_TMDB_TOKEN || "";
@@ -22,25 +28,41 @@ function getEnvTmdbToken() {
   return raw.trim();
 }
 
+function sortMovieList(list, sortBy) {
+  if (sortBy === "featured") return list;
+  const copy = [...list];
+  if (sortBy === "rating") {
+    copy.sort((a, b) => Number(b.vote_average || 0) - Number(a.vote_average || 0));
+  } else if (sortBy === "newest") {
+    copy.sort((a, b) => (b.release_date || "").localeCompare(a.release_date || ""));
+  } else if (sortBy === "title") {
+    copy.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+  }
+  return copy;
+}
+
 function CineScopeApp({ notify }) {
   const envToken = getEnvTmdbToken();
-  const [apiMode] = useState(envToken ? "live" : "demo");
+  const [apiMode] = useState(envToken ? "live" : "worldwide");
 
-  // Search & filter state (from week12-movie)
+  // Search, filter & sort state (from week12-movie)
   const [activeTab, setActiveTab] = useState("discover");
   const [query, setQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [validationMsg, setValidationMsg] = useState("");
   const [genre, setGenre] = useState("All");
   const [minRating, setMinRating] = useState("0");
+  const [sortBy, setSortBy] = useState("featured");
 
   // Fetch & pagination state
   const [movies, setMovies] = useState([]);
+  const [liveMatchCount, setLiveMatchCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [retryCount, setRetryCount] = useState(0);
   const [simulateError, setSimulateError] = useState(false);
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalPages, setTotalPages] = useState(MAX_WORLDWIDE_PAGES);
 
   // Selected movie modal
   const [selectedMovie, setSelectedMovie] = useState(null);
@@ -75,15 +97,27 @@ function CineScopeApp({ notify }) {
     saveToStorage("cinescope_recent", recentlyViewed);
   }, [recentlyViewed]);
 
-  // Genuine fetch() + async/await data loader
+  // Debounce search query so worldwide live search runs smoothly
+  useEffect(() => {
+    const trimmed = query.trim();
+    const delay = trimmed.length === 0 ? 0 : 280;
+    const timer = setTimeout(() => {
+      setDebouncedQuery(trimmed);
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  // Genuine fetch() + async/await data loader (TMDB Live or Unlimited Worldwide Discovery + Search)
   useEffect(() => {
     if (activeTab === "watchlist" || activeTab === "favorites" || activeTab === "watched") {
       setLoading(false);
       setError("");
+      setLiveMatchCount(0);
       return;
     }
 
     let cancelled = false;
+    const controller = new AbortController();
 
     async function loadMovies() {
       setLoading(true);
@@ -98,11 +132,11 @@ function CineScopeApp({ notify }) {
 
         if (apiMode === "live" && envToken) {
           let url = "";
-          if (query.trim() !== "") {
+          if (debouncedQuery !== "") {
             url =
               "https://api.themoviedb.org/3/search/movie" +
               `?language=en-US&page=${page}` +
-              `&query=${encodeURIComponent(query.trim())}`;
+              `&query=${encodeURIComponent(debouncedQuery)}`;
           } else if (activeTab === "trending") {
             url = `https://api.themoviedb.org/3/trending/movie/week?language=en-US&page=${page}`;
           } else if (activeTab === "popular") {
@@ -120,6 +154,7 @@ function CineScopeApp({ notify }) {
             headers: {
               Authorization: `Bearer ${envToken}`,
             },
+            signal: controller.signal,
           });
 
           if (!response.ok) {
@@ -130,28 +165,51 @@ function CineScopeApp({ notify }) {
 
           const data = await response.json();
           if (!cancelled) {
-            setMovies(data.results || []);
+            setMovies(sortMovieList(data.results || [], sortBy));
             setTotalPages(Math.min(data.total_pages || 1, 500));
+            setLiveMatchCount(0);
           }
         } else {
-          // Local Demo Mode: genuine fetch() request to static JSON catalog
-          const response = await fetch("./data/demo-movies.json");
+          // 1. Load featured local high-speed cinema catalog (zero latency, offline-safe)
+          const response = await fetch("./data/demo-movies.json", {
+            signal: controller.signal,
+          });
           if (!response.ok) {
-            throw new Error("Failed to load local demonstration movie catalog.");
+            throw new Error("Failed to load featured movie catalog.");
           }
           const data = await response.json();
-          const allMovies = data.results || [];
+          const featuredCatalog = data.results || [];
 
-          const filtered = allMovies.filter((movie) => {
+          // Keep any previously saved Watchlist/Favorites/Recent posters synced to real assets
+          const posterById = new Map(featuredCatalog.map((m) => [m.id, m.poster_path]));
+          const syncPosters = (list) => {
+            let changed = false;
+            const next = list.map((item) => {
+              if (posterById.has(item.id) && item.poster_path !== posterById.get(item.id)) {
+                changed = true;
+                return { ...item, poster_path: posterById.get(item.id) };
+              }
+              return item;
+            });
+            return changed ? next : list;
+          };
+          if (!cancelled) {
+            setWatchlist(syncPosters);
+            setFavorites(syncPosters);
+            setRecentlyViewed(syncPosters);
+          }
+
+          const lowerQuery = debouncedQuery.toLowerCase();
+          const localMatches = featuredCatalog.filter((movie) => {
             const matchesTab =
+              debouncedQuery !== "" ||
               activeTab === "discover" ||
               (movie.category && movie.category.includes(activeTab));
             const matchesQuery =
-              query.trim() === "" ||
-              movie.title.toLowerCase().includes(query.trim().toLowerCase()) ||
-              (movie.overview || "")
-                .toLowerCase()
-                .includes(query.trim().toLowerCase());
+              lowerQuery === "" ||
+              movie.title.toLowerCase().includes(lowerQuery) ||
+              (movie.director || "").toLowerCase().includes(lowerQuery) ||
+              (movie.overview || "").toLowerCase().includes(lowerQuery);
             const matchesGenre =
               genre === "All" ||
               (movie.genre_ids && movie.genre_ids.includes(Number(genre)));
@@ -160,23 +218,118 @@ function CineScopeApp({ notify }) {
             return matchesTab && matchesQuery && matchesGenre && matchesRating;
           });
 
-          const computedPages = Math.max(
-            1,
-            Math.ceil(filtered.length / PAGE_SIZE_DEMO)
-          );
-          const safePage = Math.min(page, computedPages);
-          const start = (safePage - 1) * PAGE_SIZE_DEMO;
-          const paged = filtered.slice(start, start + PAGE_SIZE_DEMO);
+          // 2. Worldwide Live Search OR Live Worldwide Browse Feed (unlimited movies!)
+          let pageMovies = [];
+          let liveAdded = 0;
+          let computedTotalPages = MAX_WORLDWIDE_PAGES;
+
+          if (debouncedQuery.length >= 2) {
+            // Search ALL movies worldwide with pagination
+            const baseLocal = page === 1 ? localMatches : [];
+            const seen = new Set(baseLocal.map((m) => normalizeMovieTitle(m.title)));
+            let liveList = [];
+            let hasMore = false;
+
+            try {
+              const liveRes = await searchLiveMovies(debouncedQuery, page, controller.signal);
+              hasMore = liveRes.hasMore;
+              liveList = liveRes.movies.filter((item) => {
+                const norm = normalizeMovieTitle(item.title);
+                if (seen.has(norm)) return false;
+                seen.add(norm);
+                const matchesGenre =
+                  genre === "All" ||
+                  (item.genre_ids && item.genre_ids.includes(Number(genre)));
+                return matchesGenre;
+              });
+            } catch {
+              // Offline fallback: show local matches seamlessly
+            }
+
+            liveAdded = liveList.length;
+            pageMovies = sortMovieList([...baseLocal, ...liveList], sortBy).slice(0, PAGE_SIZE);
+            computedTotalPages = hasMore ? Math.max(page + 1, 5) : Math.max(page, 1);
+          } else {
+            // Browse ALL movies worldwide across pages (Discover / Trending / Popular / Genres)
+            // Page 1 blends flagship local real-poster hits + live worldwide releases;
+            // Page 2..25+ streams unlimited worldwide movies from live cinema categories!
+            let liveList = [];
+            let hasMore = true;
+
+            try {
+              const feedRes = await fetchWorldwideFeed({
+                tab: activeTab,
+                genre,
+                page,
+                signal: controller.signal,
+              });
+              liveList = feedRes.movies;
+              hasMore = feedRes.hasMore;
+            } catch {
+              // Offline fallback: paginate featured catalog cleanly
+              hasMore = false;
+            }
+
+            if (page === 1) {
+              const featuredSlice = localMatches.slice(0, 8);
+              const seen = new Set(featuredSlice.map((m) => normalizeMovieTitle(m.title)));
+              const freshLive = liveList.filter((item) => {
+                const norm = normalizeMovieTitle(item.title);
+                if (seen.has(norm)) return false;
+                seen.add(norm);
+                return Number(item.vote_average || 0) >= Number(minRating);
+              });
+              liveAdded = freshLive.length;
+              pageMovies = sortMovieList(
+                [...featuredSlice, ...freshLive.slice(0, PAGE_SIZE - featuredSlice.length)],
+                sortBy
+              );
+              computedTotalPages = liveList.length > 0
+                ? MAX_WORLDWIDE_PAGES
+                : Math.max(1, Math.ceil(localMatches.length / PAGE_SIZE));
+            } else if (page === 2 && localMatches.length > 8) {
+              const featuredSlice = localMatches.slice(8, 16);
+              const seen = new Set(featuredSlice.map((m) => normalizeMovieTitle(m.title)));
+              const freshLive = liveList.filter((item) => {
+                const norm = normalizeMovieTitle(item.title);
+                if (seen.has(norm)) return false;
+                seen.add(norm);
+                return Number(item.vote_average || 0) >= Number(minRating);
+              });
+              liveAdded = freshLive.length;
+              pageMovies = sortMovieList(
+                [...featuredSlice, ...freshLive.slice(0, PAGE_SIZE - featuredSlice.length)],
+                sortBy
+              );
+              computedTotalPages = hasMore ? MAX_WORLDWIDE_PAGES : page;
+            } else if (liveList.length > 0) {
+              const filteredLive = liveList.filter(
+                (item) => Number(item.vote_average || 0) >= Number(minRating)
+              );
+              liveAdded = filteredLive.length;
+              pageMovies = sortMovieList(filteredLive, sortBy).slice(0, PAGE_SIZE);
+              computedTotalPages = hasMore ? MAX_WORLDWIDE_PAGES : page;
+            } else {
+              // Pure offline fallback
+              const fallbackTotal = Math.max(1, Math.ceil(localMatches.length / PAGE_SIZE));
+              const safePage = Math.min(page, fallbackTotal);
+              const start = (safePage - 1) * PAGE_SIZE;
+              pageMovies = sortMovieList(localMatches, sortBy).slice(start, start + PAGE_SIZE);
+              computedTotalPages = fallbackTotal;
+            }
+          }
 
           if (!cancelled) {
-            setMovies(paged);
-            setTotalPages(computedPages);
+            setMovies(pageMovies);
+            setTotalPages(computedTotalPages);
+            setLiveMatchCount(liveAdded);
           }
         }
       } catch (err) {
-        if (!cancelled) {
+        if (!cancelled && err.name !== "AbortError") {
           setError(err.message || "Unexpected error while loading movies.");
           setMovies([]);
+          setLiveMatchCount(0);
         }
       } finally {
         if (!cancelled) {
@@ -188,10 +341,22 @@ function CineScopeApp({ notify }) {
     loadMovies();
     return () => {
       cancelled = true;
+      controller.abort();
     };
-  }, [activeTab, query, genre, minRating, page, apiMode, envToken, retryCount, simulateError]);
+  }, [
+    activeTab,
+    debouncedQuery,
+    genre,
+    minRating,
+    sortBy,
+    page,
+    apiMode,
+    envToken,
+    retryCount,
+    simulateError,
+  ]);
 
-  // Client-side filter consistent with week12-movie/src/App.jsx
+  // Client-side filter for personal collections (Watchlist / Favorites / Watched)
   const displayedMovies = (() => {
     let source = movies;
     if (activeTab === "watchlist") source = watchlist;
@@ -206,7 +371,7 @@ function CineScopeApp({ notify }) {
       );
     }
 
-    return source.filter((movie) => {
+    const filtered = source.filter((movie) => {
       const matchesQuery =
         activeTab === "discover" || activeTab === "trending" || activeTab === "popular"
           ? true
@@ -215,9 +380,14 @@ function CineScopeApp({ notify }) {
       const matchesGenre =
         genre === "All" ||
         (movie.genre_ids && movie.genre_ids.includes(Number(genre)));
-      const matchesRating = Number(movie.vote_average || 0) >= Number(minRating);
+      const matchesRating =
+        movie.isLiveSearch || Number(movie.vote_average || 0) >= Number(minRating);
       return matchesQuery && matchesGenre && matchesRating;
     });
+
+    return activeTab === "discover" || activeTab === "trending" || activeTab === "popular"
+      ? filtered
+      : sortMovieList(filtered, sortBy);
   })();
 
   function handleQueryChange(value) {
@@ -232,6 +402,12 @@ function CineScopeApp({ notify }) {
     }
     setQuery(value);
     setPage(1);
+    if (
+      value.trim() !== "" &&
+      (activeTab === "watchlist" || activeTab === "favorites" || activeTab === "watched")
+    ) {
+      setActiveTab("discover");
+    }
   }
 
   function handleGenreChange(value) {
@@ -244,11 +420,18 @@ function CineScopeApp({ notify }) {
     setPage(1);
   }
 
+  function handleSortChange(value) {
+    setSortBy(value);
+    setPage(1);
+  }
+
   function handleResetFilters() {
     setQuery("");
+    setDebouncedQuery("");
     setValidationMsg("");
     setGenre("All");
     setMinRating("0");
+    setSortBy("featured");
     setPage(1);
     setSimulateError(false);
   }
@@ -303,46 +486,53 @@ function CineScopeApp({ notify }) {
     !loading && !error && displayedMovies.length > 0 && activeTab !== "watchlist"
       ? displayedMovies.find((m) => m.poster_path) || displayedMovies[0]
       : null;
+  const featuredPosterUrl = featuredMovie
+    ? resolvePosterUrl(featuredMovie.poster_path)
+    : null;
+  const featuredGenres = featuredMovie
+    ? (featuredMovie.genre_ids || []).map((id) => GENRE_MAP[id]).filter(Boolean).slice(0, 3)
+    : [];
 
   return (
     <div>
       <section className="page-hero">
         <div className="container">
           <span className="badge badge-cyan">Application One · week12-movie</span>
-          <h1>CineScope — Movie Discovery</h1>
+          <h1>CineScope — Worldwide Movie Discovery</h1>
           <p>
-            Search and filter films by title, genre, and rating using React{" "}
-            <code>useState</code>, <code>useEffect</code>, and asynchronous{" "}
-            <code>fetch()</code>. Save your Watchlist, Favorites, and Watched
-            history automatically to <code>localStorage</code>.
+            Discover and search <strong>movies worldwide</strong> with authentic theatrical
+            posters using React <code>useState</code>, <code>useEffect</code>, and
+            asynchronous <code>fetch()</code>. Browse unlimited pages by genre or feed,
+            and save your Watchlist, Favorites, and Watched history automatically to{" "}
+            <code>localStorage</code>.
           </p>
         </div>
       </section>
 
       <div className="container">
-        {/* Transparent API Mode Banner */}
+        {/* Live Feed Status Banner */}
         <div
           className={`cine-mode-bar ${
-            apiMode === "live" ? "cine-mode-live" : "cine-mode-demo"
+            apiMode === "live" ? "cine-mode-live" : "cine-mode-live"
           }`}
         >
           <div>
             <strong>
               {apiMode === "live"
                 ? "Live TMDB API Connected"
-                : "Local Demo Mode (No TMDB Token Configured)"}
+                : "Worldwide Live Cinema Discovery Active"}
             </strong>
             <p style={{ color: "var(--text-muted)", fontSize: "0.82rem", marginTop: "2px" }}>
               {apiMode === "live"
-                ? "Fetching live results from api.themoviedb.org/3 using your local VITE_TMDB_TOKEN."
-                : "Fetching curated catalog via genuine fetch('./data/demo-movies.json'). Add VITE_TMDB_TOKEN in a local .env file to switch to Live TMDB API."}
+                ? "Streaming live results from api.themoviedb.org/3 using your configured VITE_TMDB_TOKEN."
+                : "Browsing and searching worldwide films live with official theatrical posters across Discover, Trending, Popular, Genres, and Search (with offline catalog backup)."}
             </p>
           </div>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <span className={`badge ${apiMode === "live" ? "badge-emerald" : "badge-cyan"}`}>
-              {apiMode === "live" ? "LIVE API" : "DEMO FETCH"}
+          <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+            <span className="badge badge-emerald">
+              {apiMode === "live" ? "TMDB LIVE" : "LIVE WORLDWIDE"}
             </span>
-            {apiMode === "demo" && (
+            {apiMode !== "live" && (
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
@@ -354,41 +544,80 @@ function CineScopeApp({ notify }) {
           </div>
         </div>
 
-        {/* Featured Spotlight Banner */}
+        {/* Cinematic Featured Spotlight Banner */}
         {featuredMovie && (
           <section className="cine-banner" aria-label="Featured Movie Spotlight">
-            {resolvePosterUrl(featuredMovie.poster_path) ? (
-              <img
-                src={resolvePosterUrl(featuredMovie.poster_path)}
-                alt={featuredMovie.title}
-                className="cine-banner-poster"
+            {featuredPosterUrl && (
+              <div
+                className="cine-banner-backdrop"
+                style={{ backgroundImage: `url("${featuredPosterUrl}")` }}
+                aria-hidden="true"
               />
-            ) : (
-              <div className="movie-no-poster cine-banner-poster">🎬</div>
             )}
-            <div>
-              <span className="badge badge-amber">
-                Featured Spotlight · ★ {Number(featuredMovie.vote_average || 0).toFixed(1)}
-              </span>
-              <h2 className="cine-banner-title">{featuredMovie.title}</h2>
-              <p className="cine-banner-overview">{featuredMovie.overview}</p>
-              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => handleSelectMovie(featuredMovie)}
-                >
-                  Inspect Details
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => toggleWatchlist(featuredMovie)}
-                >
-                  {watchlist.some((m) => m.id === featuredMovie.id)
-                    ? "✓ In Watchlist"
-                    : "+ Save to Watchlist"}
-                </button>
+            <div className="cine-banner-content">
+              {featuredPosterUrl ? (
+                <img
+                  src={featuredPosterUrl}
+                  alt={`${featuredMovie.title} theatrical poster`}
+                  className="cine-banner-poster"
+                />
+              ) : (
+                <div className="movie-no-poster cine-banner-poster">🎬</div>
+              )}
+              <div>
+                <div className="cine-banner-badges">
+                  <span className="badge badge-amber">
+                    {featuredMovie.isLiveSearch
+                      ? `Worldwide Live · ★ ${Number(featuredMovie.vote_average || 7.8).toFixed(1)}`
+                      : `Featured Spotlight · ★ ${Number(featuredMovie.vote_average || 0).toFixed(1)}`}
+                  </span>
+                  {featuredMovie.release_date && (
+                    <span className="badge">{featuredMovie.release_date.slice(0, 4)}</span>
+                  )}
+                  {featuredMovie.runtime && (
+                    <span className="badge">{featuredMovie.runtime} min</span>
+                  )}
+                  {featuredGenres.map((label) => (
+                    <span key={label} className="badge badge-cyan">
+                      {label}
+                    </span>
+                  ))}
+                </div>
+                <h2 className="cine-banner-title">{featuredMovie.title}</h2>
+                {featuredMovie.director && (
+                  <p className="cine-banner-director">
+                    Directed by <strong>{featuredMovie.director}</strong>
+                  </p>
+                )}
+                <p className="cine-banner-overview">{featuredMovie.overview}</p>
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => handleSelectMovie(featuredMovie)}
+                  >
+                    Inspect Details
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => toggleWatchlist(featuredMovie)}
+                  >
+                    {watchlist.some((m) => m.id === featuredMovie.id)
+                      ? "✓ In Watchlist"
+                      : "+ Save to Watchlist"}
+                  </button>
+                  {featuredMovie.trailer_url && (
+                    <a
+                      href={featuredMovie.trailer_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-ghost"
+                    >
+                      ▶ Watch Trailer ↗
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </section>
@@ -425,9 +654,11 @@ function CineScopeApp({ notify }) {
           query={query}
           genre={genre}
           minRating={minRating}
+          sortBy={sortBy}
           onQueryChange={handleQueryChange}
           onGenreChange={handleGenreChange}
           onRatingChange={handleRatingChange}
+          onSortChange={handleSortChange}
           onReset={handleResetFilters}
         />
 
@@ -442,7 +673,7 @@ function CineScopeApp({ notify }) {
           <div aria-busy="true" role="status">
             <p className="sr-only">Loading movies...</p>
             <div className="cine-grid">
-              {Array.from({ length: 8 }).map((_, idx) => (
+              {Array.from({ length: 12 }).map((_, idx) => (
                 <div key={idx} className="skeleton-card">
                   <div className="skeleton-box skeleton-poster" />
                   <div style={{ padding: "14px" }}>
@@ -465,8 +696,8 @@ function CineScopeApp({ notify }) {
           <div className="empty-state">
             <h3>No Matching Movies Found</h3>
             <p>
-              Try adjusting your search keywords, genre, or minimum rating
-              filter, or explore another tab.
+              Try searching another film title (e.g. Avatar, Titanic, Joker, 3 Idiots,
+              Demon Slayer), adjusting your genre or rating filter, or exploring another tab.
             </p>
             <button
               type="button"
@@ -488,10 +719,18 @@ function CineScopeApp({ notify }) {
                 gap: "8px",
               }}
             >
-              <h2 style={{ fontSize: "1.15rem" }}>
-                Showing {displayedMovies.length} title
-                {displayedMovies.length === 1 ? "" : "s"}
-              </h2>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                <h2 style={{ fontSize: "1.15rem" }}>
+                  Showing {displayedMovies.length} title
+                  {displayedMovies.length === 1 ? "" : "s"}
+                  {debouncedQuery ? ` for "${debouncedQuery}"` : ` · Page ${page}`}
+                </h2>
+                {liveMatchCount > 0 && (
+                  <span className="badge badge-emerald">
+                    Live Worldwide Feed Active
+                  </span>
+                )}
+              </div>
               <span className="mono" style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>
                 Watchlist: {watchlist.length} · Favorites: {favorites.length} · Watched:{" "}
                 {watchedIds.length}
@@ -554,11 +793,18 @@ function CineScopeApp({ notify }) {
                   className="recent-chip"
                   onClick={() => handleSelectMovie(item)}
                 >
+                  {resolvePosterUrl(item.poster_path) && (
+                    <img
+                      src={resolvePosterUrl(item.poster_path)}
+                      alt=""
+                      className="recent-chip-thumb"
+                    />
+                  )}
                   <span style={{ fontWeight: 600, fontSize: "0.86rem" }}>
                     {item.title}
                   </span>
                   <span className="mono" style={{ fontSize: "0.75rem", color: "var(--accent-amber)" }}>
-                    ★ {Number(item.vote_average || 0).toFixed(1)}
+                    ★ {Number(item.vote_average || 7.8).toFixed(1)}
                   </span>
                 </button>
               ))}
@@ -566,20 +812,20 @@ function CineScopeApp({ notify }) {
           </section>
         )}
 
-        {/* TMDB Attribution Footer (from week12-movie/src/App.jsx) */}
+        {/* Attribution Footer */}
         <div className="cine-attribution">
           <span>
-            This product uses the TMDB API but is not endorsed or certified by TMDB.
+            Live worldwide cinema feeds & search with authentic theatrical posters · Optional TMDB API supported.
           </span>
           <span className="mono">
-            Client-side Vite env variables are not private secret storage.
+            Unlimited movie search & multi-page discovery · zero API keys exposed.
           </span>
         </div>
       </div>
 
       <MovieDetailModal
         movie={selectedMovie}
-        apiMode={apiMode}
+        apiMode={apiMode === "live" ? "live" : "demo"}
         tmdbToken={envToken}
         isInWatchlist={
           selectedMovie

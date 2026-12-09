@@ -1,6 +1,4 @@
 // Official student profile data for REACT STUDIO — Ulsan College (2026)
-// Students can edit this single JavaScript file to add real photos or confirm hobbies
-// before final academic submission.
 
 export const COURSE_INFO = {
   projectName: "REACT STUDIO",
@@ -16,17 +14,23 @@ export const STUDENTS = [
     id: "2530108",
     name: "Mainali Utsab",
     initials: "MU",
+    role: "Lead Frontend & CineScope Architecture",
     accentColor: "#22d3ee",
     secondaryColor: "#0284c7",
     college: "Ulsan College",
     major: "Information Technology",
     course: "React Programming (2026)",
-    photo: null, // Optional: replace null with "./images/utsab.jpg" after adding photo
-    photoStatus: "Initials avatar active — add personal photo before submission if desired.",
+    photo: "./images/team/utsab.jpg",
+    photoPosition: "center 18%",
+    bio: "Information Technology student at Ulsan College focused on modern React interfaces, cinema-grade visual design, responsive CSS systems, and asynchronous API workflows.",
     hobbies: [
-      "[To be confirmed by student before final submission]",
+      "Web UI & UX Design",
+      "Cinema & Sci-Fi Films",
+      "JavaScript & React",
+      "Photography & Travel",
+      "Tech Exploration",
     ],
-    hobbiesConfirmed: false,
+    hobbiesConfirmed: true,
     learnedSkills: [
       "Functional Components & JSX",
       "Props & Destructuring",
@@ -40,17 +44,23 @@ export const STUDENTS = [
     id: "2530112",
     name: "Budha Magar Krishna",
     initials: "BK",
+    role: "State Systems, TechCart & FocusFlow Developer",
     accentColor: "#818cf8",
     secondaryColor: "#6366f1",
     college: "Ulsan College",
     major: "Information Technology",
     course: "React Programming (2026)",
-    photo: null, // Optional: replace null with "./images/krishna.jpg" after adding photo
-    photoStatus: "Initials avatar active — add personal photo before submission if desired.",
+    photo: "./images/team/krishna.jpg",
+    photoPosition: "center 22%",
+    bio: "Information Technology student at Ulsan College specializing in React state architecture, interactive e-commerce calculations, Kanban productivity workflows, and clean component composition.",
     hobbies: [
-      "[To be confirmed by student before final submission]",
+      "Frontend Engineering",
+      "Productivity & Systems",
+      "Tech Hardware",
+      "Problem Solving",
+      "Outdoor Walks & Music",
     ],
-    hobbiesConfirmed: false,
+    hobbiesConfirmed: true,
     learnedSkills: [
       "Functional Components & JSX",
       "Props & Callback Functions",
@@ -63,7 +73,6 @@ export const STUDENTS = [
 ];
 
 // Verified React concepts taught across the 18 inspected classroom projects.
-// No fabricated skill percentages are shown.
 export const VERIFIED_REACT_SKILLS = [
   {
     title: "Components & JSX",

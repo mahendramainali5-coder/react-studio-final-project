@@ -118,8 +118,8 @@ export const PRODUCTS = [
     title: "Studio ANC Wireless Headphones",
     category: "Audio",
     price: 189000,
-    originalClassroomRef: "REACT STUDIO Accessory Expansion",
-    image: "./images/products/headphones.svg",
+    originalClassroomRef: "REACT STUDIO Studio Catalog",
+    image: "./images/products/headphones.jpg",
     stock: 11,
     rating: 4.7,
     summary:
@@ -136,8 +136,8 @@ export const PRODUCTS = [
     title: "Thunderbolt 8-in-1 USB-C Hub",
     category: "Accessories",
     price: 68000,
-    originalClassroomRef: "REACT STUDIO Accessory Expansion",
-    image: "./images/products/usbhub.svg",
+    originalClassroomRef: "REACT STUDIO Studio Catalog",
+    image: "./images/products/usbhub.jpg",
     stock: 15,
     rating: 4.5,
     summary:
@@ -147,6 +147,24 @@ export const PRODUCTS = [
       Power: "100W USB-C PD",
       Ports: "3x USB-A, SD, microSD, LAN",
       Weight: "118 g",
+    },
+  },
+  {
+    id: 9,
+    title: "Pro 4K Studio Webcam",
+    category: "Accessories",
+    price: 129000,
+    originalClassroomRef: "REACT STUDIO Studio Catalog",
+    image: "./images/products/webcam.jpg",
+    stock: 10,
+    rating: 4.8,
+    summary:
+      "Ultra-sharp 4K autofocus webcam with dual noise-reducing microphones for team standups and online presentations.",
+    specs: {
+      Resolution: "4K Ultra HD 30fps / 1080p 60fps",
+      Lens: "Multi-Element Glass Optical",
+      Audio: "Dual Beamforming Mics",
+      Mount: "Universal Clip + Tripod Thread",
     },
   },
 ];

@@ -3,13 +3,13 @@
 
 :root,
 [data-theme="dark"] {
-  --bg-page: #070b14;
-  --bg-elevated: #0d1424;
-  --bg-surface: #111a2e;
-  --bg-surface-hover: #16223b;
+  --bg-page: #050811;
+  --bg-elevated: #0b1222;
+  --bg-surface: #0f182c;
+  --bg-surface-hover: #15223d;
   --bg-subtle: rgba(148, 163, 184, 0.08);
-  --bg-nav: rgba(7, 11, 20, 0.84);
-  --bg-modal-backdrop: rgba(3, 7, 18, 0.78);
+  --bg-nav: rgba(5, 8, 17, 0.84);
+  --bg-modal-backdrop: rgba(3, 7, 18, 0.82);
 
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;

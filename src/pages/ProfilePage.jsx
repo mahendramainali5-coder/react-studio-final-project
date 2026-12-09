@@ -31,15 +31,16 @@ function ProfilePage() {
               name={student.name}
               studentId={student.id}
               initials={student.initials}
+              role={student.role}
+              bio={student.bio}
               accentColor={student.accentColor}
               secondaryColor={student.secondaryColor}
               college={student.college}
               major={student.major}
               course={student.course}
               photo={student.photo}
-              photoStatus={student.photoStatus}
+              photoPosition={student.photoPosition}
               hobbies={student.hobbies}
-              hobbiesConfirmed={student.hobbiesConfirmed}
               learnedSkills={student.learnedSkills}
             />
           ))}

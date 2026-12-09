@@ -26,7 +26,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Interstellar+official+trailer",
       "overview": "The adventures of a group of explorers who make use of a newly discovered wormhole to surpass the limitations on human space travel and conquer the vast distances involved in an interstellar voyage.",
-      "poster_path": "./images/posters/m1001.svg"
+      "poster_path": "./images/posters/m1001.jpg"
     },
     {
       "id": 1002,
@@ -53,7 +53,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Dune+Part+Two+official+trailer",
       "overview": "Follow the mythic journey of Paul Atreides as he unites with Chani and the Fremen while on a path of revenge against the conspirators who destroyed his family.",
-      "poster_path": "./images/posters/m1002.svg"
+      "poster_path": "./images/posters/m1002.jpg"
     },
     {
       "id": 1003,
@@ -80,7 +80,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Parasite+2019+official+trailer",
       "overview": "All unemployed, Ki-taek and his family take peculiar interest in the wealthy and glamorous Parks, until they get entangled in an unexpected incident.",
-      "poster_path": "./images/posters/m1003.svg"
+      "poster_path": "./images/posters/m1003.png"
     },
     {
       "id": 1004,
@@ -106,7 +106,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Inception+official+trailer",
       "overview": "Cobb, a skilled thief who commits corporate espionage by infiltrating the subconscious of his targets, is offered a chance to regain his old life as payment for a task considered impossible.",
-      "poster_path": "./images/posters/m1004.svg"
+      "poster_path": "./images/posters/m1004.jpg"
     },
     {
       "id": 1005,
@@ -134,7 +134,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Across+the+Spider-Verse+official+trailer",
       "overview": "After reuniting with Gwen Stacy, Brooklyn full-time neighborhood Spider-Man is catapulted across the Multiverse, where he encounters a team of Spider-People charged with protecting its existence.",
-      "poster_path": "./images/posters/m1005.svg"
+      "poster_path": "./images/posters/m1005.jpg"
     },
     {
       "id": 1006,
@@ -161,7 +161,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=The+Dark+Knight+official+trailer",
       "overview": "Batman raises the stakes in his war on crime. With the help of Lt. Jim Gordon and District Attorney Harvey Dent, he sets out to dismantle the remaining criminal organizations.",
-      "poster_path": "./images/posters/m1006.svg"
+      "poster_path": "./images/posters/m1006.jpg"
     },
     {
       "id": 1007,
@@ -185,7 +185,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Past+Lives+official+trailer",
       "overview": "Nora and Hae Sung, two deeply connected childhood friends, are wrested apart after Nora family emigrates from South Korea. Two decades later, they are reunited in New York for one fateful week.",
-      "poster_path": "./images/posters/m1007.svg"
+      "poster_path": "./images/posters/m1007.png"
     },
     {
       "id": 1008,
@@ -210,7 +210,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Spirited+Away+official+trailer",
       "overview": "A young girl, Chihiro, becomes trapped in a strange new world of spirits. When her parents undergo a mysterious transformation, she must call upon the courage she never knew she had.",
-      "poster_path": "./images/posters/m1008.svg"
+      "poster_path": "./images/posters/m1008.png"
     },
     {
       "id": 1009,
@@ -238,7 +238,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Everything+Everywhere+All+at+Once+trailer",
       "overview": "An aging Chinese immigrant is swept up in an insane adventure, where she alone can save what is important to her by connecting with the lives she could have led in other universes.",
-      "poster_path": "./images/posters/m1009.svg"
+      "poster_path": "./images/posters/m1009.jpg"
     },
     {
       "id": 1010,
@@ -263,7 +263,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=La+La+Land+official+trailer",
       "overview": "Mia, an aspiring actress, serves lattes to movie stars in between auditions and Sebastian, a jazz musician, scrapes by playing cocktail party gigs in dingy bars across Los Angeles.",
-      "poster_path": "./images/posters/m1010.svg"
+      "poster_path": "./images/posters/m1010.png"
     },
     {
       "id": 1011,
@@ -289,7 +289,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Oppenheimer+official+trailer",
       "overview": "The story of J. Robert Oppenheimer role in the development of the atomic bomb during World War II and the political fallout that followed.",
-      "poster_path": "./images/posters/m1011.svg"
+      "poster_path": "./images/posters/m1011.jpg"
     },
     {
       "id": 1012,
@@ -314,7 +314,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=The+Grand+Budapest+Hotel+trailer",
       "overview": "The adventures of Gustave H, a legendary concierge at a famous hotel from the fictional Republic of Zubrowka between the first and second World Wars, and Zero Moustafa, his trusted lobby boy.",
-      "poster_path": "./images/posters/m1012.svg"
+      "poster_path": "./images/posters/m1012.png"
     },
     {
       "id": 1013,
@@ -338,7 +338,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Blade+Runner+2049+trailer",
       "overview": "Thirty years after the events of the first film, a new blade runner, LAPD Officer K, unearths a long-buried secret that has the potential to plunge what is left of society into chaos.",
-      "poster_path": "./images/posters/m1013.svg"
+      "poster_path": "./images/posters/m1013.png"
     },
     {
       "id": 1014,
@@ -362,7 +362,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Your+Name+anime+official+trailer",
       "overview": "High schoolers Mitsuha and Taki are complete strangers living separate lives. But one night, they suddenly switch places and must navigate each other worlds.",
-      "poster_path": "./images/posters/m1014.svg"
+      "poster_path": "./images/posters/m1014.png"
     },
     {
       "id": 1015,
@@ -387,7 +387,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Mad+Max+Fury+Road+trailer",
       "overview": "An apocalyptic story set in the furthest reaches of our planet, in a stark desert landscape where humanity is broken and almost everyone is fighting for the necessities of life.",
-      "poster_path": "./images/posters/m1015.svg"
+      "poster_path": "./images/posters/m1015.jpg"
     },
     {
       "id": 1016,
@@ -412,7 +412,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=The+Martian+official+trailer",
       "overview": "During a manned mission to Mars, Astronaut Mark Watney is presumed dead after a fierce storm and left behind by his crew. With only meager supplies, he must draw upon his ingenuity to survive.",
-      "poster_path": "./images/posters/m1016.svg"
+      "poster_path": "./images/posters/m1016.jpg"
     },
     {
       "id": 1017,
@@ -438,7 +438,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Knives+Out+official+trailer",
       "overview": "When renowned crime novelist Harlan Thrombey is found dead at his estate just after his 85th birthday, the inquisitive and debonair Detective Benoit Blanc is mysteriously enlisted to investigate.",
-      "poster_path": "./images/posters/m1017.svg"
+      "poster_path": "./images/posters/m1017.jpg"
     },
     {
       "id": 1018,
@@ -463,7 +463,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Arrival+2016+official+trailer",
       "overview": "Taking place after alien crafts land around the world, an expert linguist is recruited by the military to determine whether they come in peace or are a threat.",
-      "poster_path": "./images/posters/m1018.svg"
+      "poster_path": "./images/posters/m1018.jpg"
     },
     {
       "id": 1019,
@@ -488,7 +488,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Top+Gun+Maverick+trailer",
       "overview": "After more than thirty years of service as one of the Navy top aviators, Pete Maverick Mitchell pushes the envelope as a courageous test pilot training a detachment of graduates.",
-      "poster_path": "./images/posters/m1019.svg"
+      "poster_path": "./images/posters/m1019.jpg"
     },
     {
       "id": 1020,
@@ -513,7 +513,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=About+Time+2013+trailer",
       "overview": "At the age of 21, Tim discovers he can travel in time and change what happens and has happened in his own life, deciding to make his world a better place by finding love.",
-      "poster_path": "./images/posters/m1020.svg"
+      "poster_path": "./images/posters/m1020.jpg"
     },
     {
       "id": 1021,
@@ -537,7 +537,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=The+Matrix+1999+trailer",
       "overview": "Set in the 22nd century, The Matrix tells the story of a computer hacker who joins a group of underground insurgents fighting the vast and powerful computers who now rule the earth.",
-      "poster_path": "./images/posters/m1021.svg"
+      "poster_path": "./images/posters/m1021.png"
     },
     {
       "id": 1022,
@@ -563,7 +563,7 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Decision+to+Leave+trailer",
       "overview": "From a mountain peak in South Korea, a man plummets to his death. Did he jump, or was he pushed? When detective Hae-joon arrives on the scene, he begins to suspect the dead man wife.",
-      "poster_path": "./images/posters/m1022.svg"
+      "poster_path": "./images/posters/m1022.jpg"
     },
     {
       "id": 1023,
@@ -586,29 +586,33 @@
       ],
       "trailer_url": "https://www.youtube.com/results?search_query=Whiplash+2014+trailer",
       "overview": "Under the direction of a ruthless instructor, a talented young drummer begins to pursue perfection at any cost, even his humanity.",
-      "poster_path": "./images/posters/m1023.svg"
+      "poster_path": "./images/posters/m1023.jpg"
     },
     {
       "id": 1024,
-      "title": "Archive Signal (No Poster Demo)",
-      "release_date": "2025-04-12",
-      "vote_average": 7.1,
-      "vote_count": 420,
+      "title": "The Shawshank Redemption",
+      "release_date": "1994-09-23",
+      "vote_average": 8.7,
+      "vote_count": 27140,
       "genre_ids": [
-        878,
-        53
+        18,
+        80
       ],
       "category": [
-        "trending"
+        "trending",
+        "popular"
       ],
-      "runtime": 112,
-      "director": "Demo Dataset Entry",
+      "runtime": 142,
+      "director": "Frank Darabont",
       "cast": [
-        "Fallback Verification Entry"
+        "Tim Robbins",
+        "Morgan Freeman",
+        "Bob Gunton",
+        "William Sadler"
       ],
-      "trailer_url": "https://www.youtube.com/results?search_query=sci+fi+short+film",
-      "overview": "This demonstration catalog entry intentionally omits a poster image so reviewers can verify CineScope missing-poster fallback behavior.",
-      "poster_path": null
+      "trailer_url": "https://www.youtube.com/results?search_query=The+Shawshank+Redemption+official+trailer",
+      "overview": "Imprisoned in the 1940s for the double murder of his wife and her lover, upstanding banker Andy Dufresne begins a new life at Shawshank prison, forming an extraordinary bond with fellow inmate Red.",
+      "poster_path": "./images/posters/m1024.jpg"
     }
   ]
 }

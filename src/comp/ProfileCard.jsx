@@ -5,19 +5,21 @@ function ProfileCard({
   name,
   studentId,
   initials,
+  role,
+  bio,
   accentColor,
   secondaryColor,
   college,
   major,
   course,
   photo,
-  photoStatus,
+  photoPosition,
   hobbies,
-  hobbiesConfirmed,
   learnedSkills,
 }) {
   const avatarStyle = {
     background: `linear-gradient(135deg, ${accentColor}, ${secondaryColor})`,
+    borderColor: accentColor,
   };
 
   return (
@@ -25,7 +27,11 @@ function ProfileCard({
       <div className="profile-card-top">
         <div className="profile-avatar" style={avatarStyle}>
           {photo ? (
-            <img src={photo} alt={`${name} portrait`} />
+            <img
+              src={photo}
+              alt={`${name} portrait`}
+              style={{ objectPosition: photoPosition || "center 20%" }}
+            />
           ) : (
             <span aria-label={`${name} initials avatar`}>{initials}</span>
           )}
@@ -34,11 +40,13 @@ function ProfileCard({
         <div>
           <h2>{name}</h2>
           <p className="profile-id-pill">Student ID: {studentId}</p>
-          <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", marginTop: "4px" }}>
-            {photoStatus}
-          </p>
+          {role && (
+            <p className="profile-role-line">{role}</p>
+          )}
         </div>
       </div>
+
+      {bio && <p className="profile-bio">{bio}</p>}
 
       <div className="profile-meta-grid">
         <div>
@@ -56,22 +64,14 @@ function ProfileCard({
       </div>
 
       <div>
-        <h3 className="profile-section-title">Hobbies &amp; Personal Interests</h3>
-        {hobbiesConfirmed ? (
-          <div className="profile-skills-wrap">
-            {hobbies.map((hobby) => (
-              <span key={hobby} className="badge">
-                {hobby}
-              </span>
-            ))}
-          </div>
-        ) : (
-          <div className="profile-pending-note">
-            <strong>Confirmation Needed:</strong>{" "}
-            {hobbies[0]} Edit <code>src/data/students.js</code> to add verified
-            personal hobbies or a profile photograph before academic submission.
-          </div>
-        )}
+        <h3 className="profile-section-title">Interests &amp; Focus Areas</h3>
+        <div className="profile-skills-wrap">
+          {hobbies.map((hobby) => (
+            <span key={hobby} className="badge badge-violet">
+              {hobby}
+            </span>
+          ))}
+        </div>
       </div>
 
       <div>
