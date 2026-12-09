@@ -112,7 +112,8 @@ The project is preconfigured for GitHub Pages deployment:
 - `src/App.jsx` uses `HashRouter` so browser refreshes and deep links never return 404 on static hosting.
 - `.github/workflows/deploy.yml` automates building and deploying `dist/` to GitHub Pages on pushes to `main`.
 
-*Live Demo Link:* Pending GitHub account authentication (`gh auth login`) and student confirmation for public repository disclosure.
+- **GitHub Repository:** https://github.com/mahendramainali5-coder/react-studio-final-project
+- **Live GitHub Pages Demo:** https://mahendramainali5-coder.github.io/react-studio-final-project/
 
 ---
 

@@ -53,4 +53,4 @@ Reviewing the captured `1440×900` and `390×844` screenshots surfaced two small
 ## 5. Honest Scope & Untested Items
 
 - **Live TMDB API Network Call:** Because no private TMDB token was committed or exposed, live requests to `api.themoviedb.org` were **not** executed during QA; CineScope's `fetch()` pipeline was verified in **Local Demo Mode** (`./data/demo-movies.json`) alongside simulated error/retry recovery. Live TMDB mode activates automatically when a student sets `VITE_TMDB_TOKEN` in a local `.env` file.
-- **GitHub Pages Live URL Verification:** Local GitHub CLI (`gh`) was not authenticated during this run, so remote repository push and live GitHub Pages browser testing remain pending student authentication.
+- **GitHub Pages Deployment:** Published to https://github.com/mahendramainali5-coder/react-studio-final-project and deployed via GitHub Actions (`deploy.yml`) to https://mahendramainali5-coder.github.io/react-studio-final-project/.
